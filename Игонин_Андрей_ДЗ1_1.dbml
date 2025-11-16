@@ -1,0 +1,107 @@
+Table Transactions {
+  id integer [primary key]
+  product_id integer
+  customer_id integer
+  transaction_date timestamp
+  online_order bool
+  order_status integer
+}
+
+Table Products {
+  id integer [primary key]
+  line_id integer
+  class_id integer
+  size_id integer
+  standard_cost float 
+}
+
+Table Lines {
+  id integer [primary key]
+  name varchar
+}
+
+Table Classes {
+  id integer [primary key]
+  name varchar
+}
+
+Table Sizes {
+  id integer [primary key]
+  name varchar
+}
+
+Table Order_states {
+  id integer [primary key]
+  name varchar
+}
+
+Ref product_of_transaction: 
+Transactions.product_id > Products.id // many to one
+
+Ref: Products.line_id > Lines.id
+
+Ref: Products.class_id > Classes.id
+
+Ref: Products.size_id > Sizes.id
+
+Ref: Transactions.order_status > Order_states.id
+
+enum genders {
+  male
+  female
+}
+
+Table Customers {
+  id integer [primary key]
+  first_name varchar
+  last_name varchar
+  gender genders
+  DOB date
+  wealth_segment_id integer
+  job_title_id integer
+  job_industry_ctgry_id integer
+  address varchar
+  state_id integer
+  country_id integer
+}
+
+
+
+Table Wealth_segments {
+  id integer [primary key]
+  name varchar
+}
+
+Table Job_titles {
+  id integer [primary key]
+  name varchar
+}
+
+Table Job_industry_ctgries {
+  id integer [primary key]
+  name varchar
+}
+
+Table States {
+  id integer [primary key]
+  country_id integer
+  name varchar
+}
+
+Table Countries {
+  id integer [primary key]
+  name varchar
+}
+
+Ref customer_of_transaction:
+Transactions.customer_id > Customers.id
+
+Ref: Customers.wealth_segment_id > Wealth_segments.id
+
+Ref: Customers.job_title_id > Job_titles.id
+
+Ref: Customers.job_industry_ctgry_id > Job_industry_ctgries.id
+
+Ref: Customers.state_id > States.id
+
+Ref: Customers.country_id > Countries
